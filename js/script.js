@@ -343,7 +343,7 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
 (function () {
   var root = document.documentElement;
   var views = ['experiencia', 'projetos', 'como-testo', 'contato'];
-  var inner = { ia: 'como-testo', artefatos: 'como-testo', metricas: 'como-testo', api: 'como-testo' };
+  var inner = { ia: 'como-testo', artefatos: 'como-testo', metricas: 'como-testo' };
   root.classList.add('spa');
   function show(id, sub) {
     var home = views.indexOf(id) < 0;
@@ -362,7 +362,7 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
     fit();
     enter(id);
   }
-  var subs = ['ia', 'artefatos', 'metricas', 'api'], curSub = 'ia';
+  var subs = ['ia', 'artefatos', 'metricas'], curSub = 'ia';
   function setSub(s) {
     if (subs.indexOf(s) < 0) s = 'ia';
     curSub = s;
