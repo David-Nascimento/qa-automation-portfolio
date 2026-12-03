@@ -1077,3 +1077,6 @@ img, svg { display: block; }
 .spa.app main > .section, .spa.app main > .cta { align-items: flex-start; padding-top: 24px; }
 .spa.app #contato { align-items: center; }
 @media (max-width: 640px) { .pager { flex-direction: column-reverse; gap: 10px; } .pager .pg-prev { position: static; } }
+
+.hero-v2 .btn-cv { border-color: var(--pass); color: var(--ink); background: var(--pass-soft); }
+.hero-v2 .btn-cv:hover { border-color: var(--ink); }

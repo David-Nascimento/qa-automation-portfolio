@@ -8,7 +8,7 @@ Portfólio de **David Nascimento**, QA Engineer focado em automação de testes 
 
 | Seção | Conteúdo |
 |---|---|
-| Experiência | Trajetória do teste manual ao SDET |
+| Experiência | Trajetória do teste manual ao sênior |
 | Projetos | Ferramentas no ar (QA AI Agent, DataSeed, QA Playground), AI Network Guardian e os repositórios de automação por área |
 | Como eu testo | Uso de IA nos testes, artefatos de QA (bug report, casos de teste, regressão, requisitos) e métricas |
 | Dashboard | Painel interativo com cenários por projeto, camada e evolução no tempo |
