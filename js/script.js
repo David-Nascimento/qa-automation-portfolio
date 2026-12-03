@@ -227,11 +227,11 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
       }
     }
 
-    // ---- roteiro de 22 s ----
-    // 0–6 s o bando cruza da esquerda até a direita · 6–8.5 s volta ao meio · 8.5–11.5 s forma a cena
-    // 11.5–18 s casal e cães parados · 18–20 s se desfaz · 20–22 s sai pela esquerda para recomeçar
-    const CYCLE = 22, HOLD = 14;
-    const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+    // ---- roteiro de 28 s ----
+    // 0–9 s o bando cruza da esquerda até a direita · 8–12 s volta ao meio · 11.5–16.5 s forma a cena aos poucos
+    // 16.5–22 s casal e cães parados · 22–25.5 s se desfaz · 24.5–28 s sai pela esquerda e recomeça
+    const CYCLE = 28, HOLD = 19;
+    const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * k * (k * (k * 6 - 15) + 10); };
     const CELL = 16; let grid = new Map();
     const key = (cx, cy) => cx * 73856093 ^ cy * 19349663;
 
@@ -241,16 +241,18 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
       const c = t % CYCLE;
       const L = Math.min(1300, W * .82, H * 1.7), sc = L / 600;
       const cx = W * .5 + Math.sin(c * .35) * W * .008, cy = H * .47 + Math.sin(c * .5) * 4;
-      const form = smooth(8.5, 11.5, c) * (1 - smooth(18, 20, c));
+      const form = smooth(11.5, 16.5, c) * (1 - smooth(22, 25.5, c));
 
       // a nuvem: entra pela esquerda, cruza até a direita, volta ao meio; no fim sai pela esquerda
-      const cross = smooth(0, 6, c), toMid = smooth(6, 8.5, c), out = smooth(20, 22, c);
-      let cloudX = -W * .1 + (W * 1.08) * cross;
+      // ciclo contínuo: termina exatamente onde começa, sem saltos na virada
+      const cross = smooth(0, 9, c), toMid = smooth(8, 12, c), out = smooth(24.5, 28, c);
+      let cloudX = -W * .25 + (W * 1.2) * cross;
       cloudX += (cx - cloudX) * toMid;
-      if (c >= 18) cloudX = cx + (-W * .25 - cx) * out;
-      const cloudY = H * (.3 + .1 * Math.sin(c * .6)) + (cy - H * .35) * toMid * (1 - out);
-      const stretch = c < 8.5 ? 1.6 - toMid * .6 : 1;          // bando mais comprido em voo
-      const spread = c > 18 ? 1 + smooth(18, 20.5, c) * 1.6 - out * 1.3 : 1;
+      cloudX += (-W * .25 - cloudX) * out;
+      const wave = Math.sin(c / CYCLE * Math.PI * 2);
+      const cloudY = H * (.32 + .08 * wave) + (cy - H * .32) * toMid * (1 - out);
+      const stretch = 1 + .6 * (1 - toMid) + .6 * out;   // bando mais comprido em voo
+      const spread = 1 + smooth(22, 25, c) * 1.4 * (1 - out);
 
       grid = new Map();
       for (let i = 0; i < birds.length; i++) {
@@ -279,7 +281,7 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
         const ang = b.ca + t * .25, rr = b.cr * (150 + 40 * Math.sin(t * .8 + b.ca * 3)) * spread;
         const fx = cloudX + Math.cos(ang) * rr * 1.6 * stretch + Math.sin(t * .6 + b.cr * 5) * 30;
         const fy = cloudY + Math.sin(ang) * rr * .65 + Math.cos(t * .7 + b.ca) * 20;
-        const m = Math.max(0, Math.min(1, (form - b.delay * .4) / .6));
+        const m = Math.max(0, Math.min(1, (form - b.delay * .5) / .5));
         const tx = fx + (wx - fx) * m, ty = fy + (wy - fy) * m;
 
         let sx = 0, sy = 0, ax = 0, ay = 0, n = 0;
@@ -295,10 +297,10 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
         }
         if (n) { ax /= n; ay /= n; }
         const turb = (Math.sin(b.y * .013 + t * 1.3) + Math.cos(b.x * .011 - t)) * (28 - m * 22);
-        const kT = 1.4 + m * 6;
+        const kT = 1.1 + m * 4.5;
         b.vx += ((tx - b.x) * kT + sx * 90 + (ax - b.vx) * .9 + turb - b.vx * 1.9) * dt;
         b.vy += ((ty - b.y) * kT + sy * 90 + (ay - b.vy) * .9 - turb * .6 - b.vy * 1.9) * dt;
-        const sp = Math.hypot(b.vx, b.vy); if (sp > 620) { b.vx *= 620 / sp; b.vy *= 620 / sp; }
+        const sp = Math.hypot(b.vx, b.vy); if (sp > 460) { b.vx *= 460 / sp; b.vy *= 460 / sp; }
         b.x += b.vx * dt; b.y += b.vy * dt;
         if (reduce) { b.x = tx; b.y = ty; }
 
