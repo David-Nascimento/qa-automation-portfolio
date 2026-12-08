@@ -1080,3 +1080,10 @@ img, svg { display: block; }
 
 .hero-v2 .btn-cv { border-color: var(--pass); color: var(--ink); background: var(--pass-soft); }
 .hero-v2 .btn-cv:hover { border-color: var(--ink); }
+/* telas largas: os cinco projetos lado a lado, o destaque um pouco mais largo */
+@media (min-width: 1200px) {
+  .spa.app .pc-grid { grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .spa.app .pc { padding: 16px; }
+  .spa.app .pc-note { display: none; }
+  .spa.app .pc-links { flex-wrap: wrap; }
+}
