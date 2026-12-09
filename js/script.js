@@ -456,3 +456,29 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
   });
   route();
 })();
+
+/* ---------- ampliar o GIF do coworking (útil no celular) ---------- */
+(function () {
+  var btn = document.querySelector('.pc-zoom');
+  if (!btn) return;
+  var img = btn.querySelector('img');
+  var lb = document.createElement('div');
+  lb.className = 'gif-lb'; lb.hidden = true;
+  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', img.alt);
+  lb.innerHTML = '<img alt=""><button type="button" class="gif-lb-close" aria-label="Fechar">×</button><p>Arraste para os lados para ver a cena inteira</p>';
+  document.body.appendChild(lb);
+  var big = lb.querySelector('img'), close = lb.querySelector('.gif-lb-close'), hint = lb.querySelector('p');
+  function open() {
+    big.src = img.currentSrc || img.src; big.alt = img.alt;
+    var portrait = window.innerWidth < window.innerHeight;
+    lb.classList.toggle('is-portrait', portrait && window.innerWidth <= 920);
+    hint.hidden = !(portrait && window.innerWidth <= 920);
+    lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+    lb.scrollLeft = 0; close.focus();
+  }
+  function shut() { lb.hidden = true; document.documentElement.style.overflow = ''; btn.focus(); }
+  btn.addEventListener('click', open);
+  close.addEventListener('click', shut);
+  lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) shut(); });
+})();

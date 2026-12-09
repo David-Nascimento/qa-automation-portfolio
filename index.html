@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261209a">
+  <link rel="stylesheet" href="css/style.css?v=20261209b">
   <script>document.documentElement.classList.add('js');try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tema')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 </head>
 <body>
@@ -191,10 +191,13 @@
               <p class="pc-note">Node.js sem dependências; validado com Jenkins real e mocks de Jira, Zephyr e GitHub.</p>
             </div>
             <figure class="pc-media">
+              <button type="button" class="pc-zoom" aria-label="Ampliar a animação do coworking dos agentes">
               <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcset="img/agentes-qa-hub.png">
                 <img src="img/agentes-qa-hub.gif" width="860" height="484" loading="lazy" alt="Coworking dos agentes em pixel art: o Hermes busca a story no quiosque do Jira e entrega à Atena, enquanto o placar mostra a etapa 1 de 5">
               </picture>
+              <span class="pc-zoom-hint" aria-hidden="true">Toque para ampliar</span>
+              </button>
               <figcaption>Coworking dos agentes: cada evento vira uma cena, como o Hermes levando a story do Jira à Atena.</figcaption>
             </figure>
           </article>
@@ -602,6 +605,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=20261209a"></script>
+  <script src="js/script.js?v=20261209b"></script>
 </body>
 </html>

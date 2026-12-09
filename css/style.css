@@ -1104,3 +1104,22 @@ img, svg { display: block; }
 .repo-foot { margin-top: 20px; text-align: right; }
 @media (max-width: 920px) { #repositorios .rl-grid { grid-template-columns: 1fr 1fr; } .spa .nav-links .nav-repos { display: none !important; } }
 @media (max-width: 640px) { #repositorios .rl-grid { grid-template-columns: 1fr; } }
+
+/* GIF do Agentes QA Hub: tocar amplia; no celular ocupa a largura do cartão */
+.pc-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; color: inherit; font: inherit; text-align: left; }
+.pc-zoom-hint { display: none; position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; background: rgba(0,0,0,.65); color: #fff; }
+.gif-lb { position: fixed; inset: 0; z-index: 200; background: rgba(8,11,14,.92); display: flex; align-items: center; justify-content: center; overflow: auto;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.gif-lb[hidden] { display: none; }
+.gif-lb img { max-width: none; width: min(1400px, 100%); height: auto; border-radius: 8px; image-rendering: pixelated; }
+.gif-lb .gif-lb-close { position: fixed; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.5); color: #fff; font-size: 1.4rem; cursor: pointer; }
+.gif-lb p { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom, 0px)); text-align: center; color: #cfd6dc; font-size: .8125rem; margin: 0; }
+@media (max-width: 920px) {
+  .spa .topbar { background: var(--paper); }
+  .pc-hero .pc-media { margin: 0 -12px; }
+  .pc-zoom-hint { display: block; }
+  /* no celular, a imagem rolável na horizontal com o dobro do tamanho */
+  .gif-lb { align-items: center; justify-content: flex-start; }
+  .gif-lb img { width: auto; height: min(78svh, 484px); max-height: none; }
+  .gif-lb.is-portrait img { height: auto; width: 230vw; }
+}
