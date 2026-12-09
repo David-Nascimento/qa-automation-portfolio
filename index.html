@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261208a">
+  <link rel="stylesheet" href="css/style.css?v=20261208b">
   <script>document.documentElement.classList.add('js');try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tema')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 </head>
 <body>
@@ -180,13 +180,22 @@
         </div>
 
         <div class="pc-grid">
-          <article class="pc pc-featured">
-            <span class="case-badge">Novo · Destaque</span><h3>Agentes QA Hub</h3>
-            <p class="pc-sub">Da story no Jira ao resultado no Zephyr, passando pelo Jenkins</p>
-            <p class="pc-desc">Quatro agentes que fecham o ciclo de QA sozinhos: Atena gera os cenários BDD a partir dos critérios de aceite, Hermes cria os casos no Zephyr Scale, Hefesto dispara o build no Jenkins e lê o JUnit, e Zeus orquestra tudo e grava cada resultado no ciclo.</p>
-            <ul class="pc-facts"><li>4 agentes</li><li>Jira · Zephyr · Jenkins</li><li>18 testes</li></ul>
-            <div class="pc-links"><a class="pc-primary" href="https://github.com/David-Nascimento/agentes-qa-hub" target="_blank" rel="noopener noreferrer">Ver código</a></div>
-            <p class="pc-note">Node.js sem dependências; validado com Jenkins real e mock de Jira/Zephyr.</p>
+          <article class="pc pc-featured pc-hero">
+            <div class="pc-body">
+              <span class="case-badge">Novo · Destaque</span><h3>Agentes QA Hub</h3>
+              <p class="pc-sub">Da story no Jira ao resultado no Zephyr, passando pelo Jenkins</p>
+              <p class="pc-desc">Cinco agentes cuidam do ciclo de QA: Atena avalia os critérios de aceite e gera os cenários BDD, Hermes cria os casos no Zephyr Scale, Hefesto roda o build no Jenkins e explica cada falha, Zeus orquestra e grava os resultados no ciclo, e Argos vigia Jenkins, GitHub Actions e Zephyr sozinho, a cada 5 minutos. Um coworking em pixel art mostra cada passo ao vivo.</p>
+              <ul class="pc-facts"><li>5 agentes</li><li>68 testes</li><li>0 dependências</li><li>Jira · Zephyr · Jenkins · GitHub</li></ul>
+              <div class="pc-links"><a class="pc-primary" href="https://github.com/David-Nascimento/agentes-qa-hub" target="_blank" rel="noopener noreferrer">Ver código</a><a href="https://github.com/David-Nascimento/agentes-qa-hub/blob/main/docs/guias/painel.md" target="_blank" rel="noopener noreferrer">Coworking dos agentes</a></div>
+              <p class="pc-note">Node.js sem dependências; validado com Jenkins real e mocks de Jira, Zephyr e GitHub.</p>
+            </div>
+            <figure class="pc-media">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="img/agentes-qa-hub.png">
+                <img src="img/agentes-qa-hub.gif" width="860" height="484" loading="lazy" alt="Coworking dos agentes em pixel art: o Hermes busca a story no quiosque do Jira e entrega à Atena, enquanto o placar mostra a etapa 1 de 5">
+              </picture>
+              <figcaption>Coworking dos agentes: cada evento vira uma cena, como o Hermes levando a story do Jira à Atena.</figcaption>
+            </figure>
           </article>
           <article class="pc">
             <h3>QA AI Agent</h3>
@@ -578,6 +587,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=20261208a"></script>
+  <script src="js/script.js?v=20261208b"></script>
 </body>
 </html>
