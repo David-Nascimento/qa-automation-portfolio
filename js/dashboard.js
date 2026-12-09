@@ -1,17 +1,19 @@
 // Modo embutido (dentro do portfólio): ?embed
 if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
 
-// Dashboard de qualidade: dados reais, contados nos repositórios públicos em 22/11/2026.
+// Dashboard de qualidade: dados reais, contados nos repositórios públicos em 09/12/2026.
 const ano = document.getElementById('ano');
 if (ano) ano.textContent = new Date().getFullYear();
 
 const GH = 'https://github.com/David-Nascimento/';
 
 // Série trimestral reconstruída do histórico Git (cenários recontados em cada commit)
-const tri = {"q": ["2021-T1", "2021-T2", "2021-T3", "2021-T4", "2022-T1", "2022-T2", "2022-T3", "2022-T4", "2023-T1", "2023-T2", "2023-T3", "2023-T4", "2024-T1", "2024-T2", "2024-T3", "2024-T4", "2025-T1", "2025-T2", "2025-T3", "2025-T4", "2026-T1", "2026-T2", "2026-T3", "2026-T4"], "cen": [0, 0, 12, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 29, 57, 57, 57, 75], "commits": [0, 17, 49, 8, 0, 0, 0, 5, 30, 1, 0, 9, 0, 0, 0, 0, 0, 143, 48, 50, 8, 0, 0, 7], "ativos": [0, 1, 1, 1, 0, 0, 0, 2, 3, 1, 0, 1, 0, 0, 0, 0, 0, 2, 2, 3, 2, 0, 0, 1], "ativosRepos": [[], ["cypress-enjoeat"], ["DesafioQA-NoesisBrasil"], ["Ruby_Appium_Android"], [], [], [], ["DesafioQA-NoesisBrasil", "Ruby_Appium_Android"], ["Ruby_Appium_Android", "cypress-enjoeat", "k6-performance"], ["Ruby_Appium_Android"], [], ["cypress-enjoeat"], [], [], [], [], [], ["QAXpert", "bdd-generationX"], ["Appium_failure_helper", "bdd-generationX"], ["Appium_failure_helper", "desafio-api-qa", "desafio-cypress-qa"], ["automacao-qa-playground", "cypress-enjoeat"], [], [], ["ruby-e2e-framework"]]};
+const tri = {"q": ["2021-T1", "2021-T2", "2021-T3", "2021-T4", "2022-T1", "2022-T2", "2022-T3", "2022-T4", "2023-T1", "2023-T2", "2023-T3", "2023-T4", "2024-T1", "2024-T2", "2024-T3", "2024-T4", "2025-T1", "2025-T2", "2025-T3", "2025-T4", "2026-T1", "2026-T2", "2026-T3", "2026-T4"], "cen": [0, 0, 12, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 29, 57, 57, 57, 185], "commits": [0, 17, 49, 8, 0, 0, 0, 5, 30, 1, 0, 9, 0, 0, 0, 0, 0, 143, 48, 50, 8, 0, 0, 9], "ativos": [0, 1, 1, 1, 0, 0, 0, 2, 3, 1, 0, 1, 0, 0, 0, 0, 0, 2, 2, 3, 2, 0, 0, 3], "ativosRepos": [[], ["cypress-enjoeat"], ["DesafioQA-NoesisBrasil"], ["Ruby_Appium_Android"], [], [], [], ["DesafioQA-NoesisBrasil", "Ruby_Appium_Android"], ["Ruby_Appium_Android", "cypress-enjoeat", "k6-performance"], ["Ruby_Appium_Android"], [], ["cypress-enjoeat"], [], [], [], [], [], ["QAXpert", "bdd-generationX"], ["Appium_failure_helper", "bdd-generationX"], ["Appium_failure_helper", "desafio-api-qa", "desafio-cypress-qa"], ["automacao-qa-playground", "cypress-enjoeat"], [], [], ["ruby-e2e-framework", "playwright-ts-framework-1.0.0", "karate-api-framework-2.0.0"]]};
 
 
 const projetos = [
+  { nome: 'Playwright TS Framework', repo: 'playwright-ts-framework-1.0.0', ferramenta: 'Playwright + TypeScript', camadas: { API: 29, Web: 23, Acessibilidade: 3 }, testes: 55, ci: 'GitHub Actions, Jenkins', docker: true, relatorio: 'Playwright HTML, JUnit', ultimo: '2026-12-07' },
+  { nome: 'Karate API Framework 2.0', repo: 'karate-api-framework-2.0.0', ferramenta: 'Karate DSL', camadas: { API: 55 }, testes: 55, ci: 'GitHub Actions, Jenkins', docker: true, relatorio: 'Karate HTML, JUnit', ultimo: '2026-12-07' },
   { nome: 'Ruby E2E Framework', repo: 'ruby-e2e-framework', ferramenta: 'Selenium + Cucumber', camadas: { Web: 6, API: 6, Acessibilidade: 4, 'Híbrido': 2 }, testes: 18, ci: 'GitHub Actions (manual)', docker: true, relatorio: 'Allure, Cucumber HTML', ultimo: '2026-11-19' },
   { nome: 'Automação QA Playground', repo: 'automacao-qa-playground', ferramenta: 'Capybara + Selenium', camadas: { Web: 28 }, testes: 28, ci: '', docker: false, relatorio: 'Allure', ultimo: '2026-01-30' },
   { nome: 'Cypress + Cucumber (Enjoeat)', repo: 'cypress-enjoeat', ferramenta: 'Cypress', camadas: { Web: 1 }, testes: 1, ci: '', docker: false, relatorio: 'Allure', ultimo: '2026-02-04' },
@@ -26,10 +28,10 @@ const projetos = [
 ];
 
 const camadasCen = [
-  { nome: 'API', v: 18, cor: 'var(--c1)' },
-  { nome: 'Web', v: 41, cor: 'var(--c2)' },
+  { nome: 'API', v: 102, cor: 'var(--c1)' },
+  { nome: 'Web', v: 64, cor: 'var(--c2)' },
   { nome: 'Mobile', v: 10, cor: 'var(--c3)' },
-  { nome: 'Acessibilidade', v: 4, cor: 'var(--c4)' },
+  { nome: 'Acessibilidade', v: 7, cor: 'var(--c4)' },
   { nome: 'Híbrido', v: 2, cor: 'var(--c5)' },
 ];
 

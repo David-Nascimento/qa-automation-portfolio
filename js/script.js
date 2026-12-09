@@ -344,7 +344,7 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
 /* ---------- navegação por telas: a inicial fica fixa e o menu abre cada seção ---------- */
 (function () {
   var root = document.documentElement;
-  var views = ['experiencia', 'projetos', 'como-testo', 'contato'];
+  var views = ['experiencia', 'projetos', 'repositorios', 'como-testo', 'contato'];
   var inner = { ia: 'como-testo', artefatos: 'como-testo', metricas: 'como-testo' };
   root.classList.add('spa');
   function show(id, sub) {
@@ -385,7 +385,7 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
     for (var k = 0; k < els.length; k++) els[k].classList.add('vin');
   }
   /* botões Anterior / Próximo no fim de cada tela */
-  var order = [['experiencia', 'Experiência'], ['projetos', 'Projetos'], ['como-testo', 'Como testo'], ['contato', 'Contato']];
+  var order = [['experiencia', 'Experiência'], ['projetos', 'Projetos'], ['repositorios', 'Repositórios'], ['como-testo', 'Como testo'], ['contato', 'Contato']];
   order.forEach(function (o, i) {
     var sec = document.getElementById(o[0]);
     if (!sec) return;
@@ -399,7 +399,7 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
     sec.appendChild(d);
   });
   /* rolar para baixo na tela inicial abre a primeira seção */
-  var wheelLock = 0, seq = ['topo', 'experiencia', 'projetos', 'como-testo', 'contato'];
+  var wheelLock = 0, seq = ['topo', 'experiencia', 'projetos', 'repositorios', 'como-testo', 'contato'];
   function step(dir) {
     if (Date.now() - wheelLock < 900) return;
     var v = root.getAttribute('data-view'); v = v === 'home' ? 'topo' : v;
@@ -435,7 +435,7 @@ document.querySelectorAll('[data-tabs], [data-api]').forEach((box) => {
     if (!mq.matches || v === 'home') return;
     var sec = document.getElementById(v), w = sec && sec.querySelector(':scope > .wrap');
     if (!w) return;
-    var avail = window.innerHeight - 64 - 84, need = w.scrollHeight;
+    var avail = window.innerHeight - 64 - 110, need = w.scrollHeight;
     var z = Math.max(0.55, Math.min(1, avail / need));
     if (z < 1) w.style.zoom = z.toFixed(3);
   }

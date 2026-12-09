@@ -1096,3 +1096,11 @@ img, svg { display: block; }
   .spa.app .pc-note { display: none; }
   .spa.app .pc-links { flex-wrap: wrap; }
 }
+
+/* ---- tela Repositórios ---- */
+#repositorios .rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.spa.app #repositorios .rl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.spa.app #repositorios .rl-tags, .spa.app #repositorios .rl-arrow { display: inline; }
+.repo-foot { margin-top: 20px; text-align: right; }
+@media (max-width: 920px) { #repositorios .rl-grid { grid-template-columns: 1fr 1fr; } .spa .nav-links .nav-repos { display: none !important; } }
+@media (max-width: 640px) { #repositorios .rl-grid { grid-template-columns: 1fr; } }

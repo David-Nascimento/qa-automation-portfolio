@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261208b">
-  <link rel="stylesheet" href="css/dashboard.css?v=20261208b">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
+  <link rel="stylesheet" href="css/dashboard.css?v=20261209a">
   <script>document.documentElement.classList.add('js');try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tema')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
       <div class="dash-head">
         <p class="how-label"><span class="how-num">QA</span>Dashboard de qualidade</p>
         <h1>O que está automatizado, em números.</h1>
-        <p class="dash-lead">Dados reais, contados no código dos 11 repositórios públicos de automação em 22 de novembro de 2026. Passe o mouse nos gráficos e use os filtros para explorar.</p>
+        <p class="dash-lead">Dados reais, contados no código dos 13 repositórios públicos de automação e ferramentas de QA em 9 de dezembro de 2026. Passe o mouse nos gráficos e use os filtros para explorar.</p>
       </div>
 
       <section class="tw" aria-labelledby="tw-title">
@@ -51,7 +51,7 @@
           <span class="tw-badge">Dados reais do Git</span>
         </div>
         <div class="tw-kpis">
-          <div class="tw-kpi"><p>Cenários automatizados</p><strong id="k-cen">75</strong><em id="k-cen-d"></em></div>
+          <div class="tw-kpi"><p>Cenários automatizados</p><strong id="k-cen">185</strong><em id="k-cen-d"></em></div>
           <div class="tw-kpi"><p>Commits na janela</p><strong id="k-com">376</strong><em id="k-com-d"></em></div>
           <div class="tw-kpi"><p>Projetos com atividade</p><strong id="k-proj">12</strong><em id="k-proj-d"></em></div>
         </div>
@@ -75,9 +75,9 @@
 
       <ul class="dash-facts" aria-label="Outros indicadores">
         <li><strong>7</strong> scripts de carga no k6</li>
-        <li><strong>12</strong> testes unitários nas ferramentas</li>
-        <li><strong>6/12</strong> projetos com CI configurado</li>
-        <li><strong>4/12</strong> projetos em Docker</li>
+        <li><strong>21</strong> testes unitários nas ferramentas</li>
+        <li><strong>7/13</strong> projetos com CI configurado</li>
+        <li><strong>5/13</strong> projetos em Docker</li>
         <li><strong>18</strong> requisitos rastreados por tag</li>
       </ul>
 
@@ -86,7 +86,7 @@
           <h2 id="c-camada">Cenários por camada</h2>
           <p class="dash-sub">Onde está a cobertura automatizada.</p>
           <div class="donut-wrap">
-            <svg class="donut" id="donut" viewBox="0 0 120 120" role="img" aria-label="Cenários por camada: API 47, Web 41, Mobile 10, Acessibilidade 4, Híbrido 2."></svg>
+            <svg class="donut" id="donut" viewBox="0 0 120 120" role="img" aria-label="Cenários por camada: API 102, Web 64, Mobile 10, Acessibilidade 7, Híbrido 2."></svg>
             <ul class="legend" id="legend"></ul>
           </div>
         </section>
@@ -94,7 +94,7 @@
         <section class="dash-card" aria-labelledby="c-projeto">
           <h2 id="c-projeto">Cenários por projeto</h2>
           <p class="dash-sub">Testes escritos em cada repositório.</p>
-          <div class="hbars" id="hbars" role="img" aria-label="Cenários por projeto: Automação QA Playground 28, Ruby E2E Framework 18, Robot Framework 12, Testes de API com Cypress 8, Automação Mobile Android 5, Login E2E com Cypress 3, Cypress + Cucumber 1."></div>
+          <div class="hbars" id="hbars" role="img" aria-label="Cenários por projeto: Playwright TS Framework 55, Karate API Framework 2.0 55, Automação QA Playground 28, Ruby E2E Framework 18, Robot Framework 12, Testes de API com Cypress 8, Automação Mobile Android 5, Login E2E com Cypress 3, Cypress + Cucumber 1."></div>
         </section>
 
         <section class="dash-card dash-wide" aria-labelledby="c-regressao">
@@ -158,6 +158,6 @@
     </div>
   </footer>
 
-  <script src="js/dashboard.js?v=20261208b"></script>
+  <script src="js/dashboard.js?v=20261209a"></script>
 </body>
 </html>

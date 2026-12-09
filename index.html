@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261208b">
+  <link rel="stylesheet" href="css/style.css?v=20261209a">
   <script>document.documentElement.classList.add('js');try{document.documentElement.setAttribute('data-theme',localStorage.getItem('tema')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 </head>
 <body>
@@ -40,6 +40,7 @@
         <ul class="nav-links">
           <li><a href="#experiencia">Experiência</a></li>
           <li><a href="#projetos">Projetos</a></li>
+          <li class="nav-repos"><a href="#repositorios">Repositórios</a></li>
           <li><a href="#como-testo">Como testo</a></li>
           <li><a href="dashboard.html" class="nav-dash">Dashboard</a></li>
           <li><button type="button" class="theme-btn" id="theme-btn" aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button></li>
@@ -98,9 +99,9 @@
       <div class="wrap">
         <ul class="ql" aria-label="Ir direto para">
           <li class="rise" style="--d:1s"><a href="#experiencia"><span class="k">01 · EXPERIÊNCIA</span><span class="n" data-count="5">5</span><span class="l">etapas na carreira</span><span class="s">Do teste manual ao sênior</span><span class="arr">↘</span></a></li>
-          <li class="rise" style="--d:1.08s"><a href="#projetos"><span class="k">02 · PROJETOS</span><span class="n" data-count="3">3</span><span class="l">ferramentas no ar</span><span class="s">QA AI Agent, DataSeed e QA Playground</span><span class="arr">↘</span></a></li>
+          <li class="rise" style="--d:1.08s"><a href="#projetos"><span class="k">02 · PROJETOS</span><span class="n" data-count="5">5</span><span class="l">projetos em destaque</span><span class="s">Agentes QA Hub, QA AI Agent e mais 3</span><span class="arr">↘</span></a></li>
           <li class="rise" style="--d:1.16s"><a href="#como-testo"><span class="k">03 · COMO EU TESTO</span><span class="n" data-count="3">3</span><span class="l">frentes de qualidade</span><span class="s">IA, bug report, regressão e requisitos</span><span class="arr">↘</span></a></li>
-          <li class="rise" style="--d:1.24s"><a href="#metricas"><span class="k">04 · DASHBOARD</span><span class="n" data-count="75">75</span><span class="l">cenários automatizados</span><span class="s">Dados reais do histórico Git</span><span class="arr">↘</span></a></li>
+          <li class="rise" style="--d:1.24s"><a href="#metricas"><span class="k">04 · DASHBOARD</span><span class="n" data-count="185">185</span><span class="l">cenários automatizados</span><span class="s">Dados reais do histórico Git</span><span class="arr">↘</span></a></li>
         </ul>
       </div>
       <p class="scroll rise" style="--d:1.4s"><a href="#experiencia" class="scroll-link"><span aria-hidden="true"></span>começar pela experiência</a></p>
@@ -176,7 +177,7 @@
             <p class="how-label">Projetos</p>
             <h2 id="proj-title">O que construí e publiquei.</h2>
           </div>
-          <ul class="head-stats"><li><b>3</b><span>ferramentas no ar</span></li><li><b>11</b><span>repositórios de automação</span></li><li><b>75</b><span>cenários automatizados</span></li></ul>
+          <ul class="head-stats"><li><b>5</b><span>projetos em destaque</span></li><li><b>3</b><span>com demo no ar</span></li><li><b>6</b><span>agentes de IA no Hub</span></li></ul>
         </div>
 
         <div class="pc-grid">
@@ -229,9 +230,17 @@
           </article>
         </div>
 
-        <div class="sub-head">
-          <h3 class="sub-title">Automação de testes</h3>
-          <a class="dash-cta" href="dashboard.html">Ver os números no dashboard →</a>
+      </div>
+    </section>
+
+    <section class="section" id="repositorios" aria-labelledby="repo-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="how-label">Repositórios</p>
+            <h2 id="repo-title">Automação de testes no GitHub.</h2>
+          </div>
+          <ul class="head-stats"><li><b>11</b><span>repositórios de automação</span></li><li><b>185</b><span>cenários automatizados</span></li><li><b>4</b><span>camadas: Web, API, Mobile e carga</span></li></ul>
         </div>
         <div class="rl-grid">
             <div class="rl-group">
@@ -271,11 +280,17 @@
                 <li><a href="https://github.com/David-Nascimento/AI-Network-Guardian" target="_blank" rel="noopener noreferrer"><span class="rl-name">AI Network Guardian</span><span class="rl-tags">Monitoramento de rede · IA local</span><span class="rl-arrow" aria-hidden="true">↗</span></a></li>
                 <li><a href="https://github.com/David-Nascimento/Anatomia-do-Teste-de-AP" target="_blank" rel="noopener noreferrer"><span class="rl-name">Anatomia do Teste de API</span><span class="rl-tags">Trilha interativa de QA</span><span class="rl-arrow" aria-hidden="true">↗</span></a></li>
                 <li><a href="https://github.com/David-Nascimento/DevOps-Observability-Stack" target="_blank" rel="noopener noreferrer"><span class="rl-name">DevOps Observability Stack</span><span class="rl-tags">Jenkins · Prometheus · Grafana</span><span class="rl-arrow" aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <div class="rl-group">
+              <p class="rl-title">Outros projetos</p>
+              <ul class="rl-list">
                 <li><a href="https://github.com/David-Nascimento/Tessera" target="_blank" rel="noopener noreferrer"><span class="rl-name">Tessera</span><span class="rl-tags">Painel de projetos · UI</span><span class="rl-arrow" aria-hidden="true">↗</span></a></li>
                 <li><a href="https://github.com/David-Nascimento/cronicas-de-battleon" target="_blank" rel="noopener noreferrer"><span class="rl-name">Crônicas de Battleon</span><span class="rl-tags">Portal web PT/EN</span><span class="rl-arrow" aria-hidden="true">↗</span></a></li>
               </ul>
             </div>
         </div>
+        <p class="repo-foot"><a class="dash-cta" href="#metricas">Ver os números no dashboard →</a></p>
       </div>
     </section>
 
@@ -308,8 +323,8 @@
               <h4>Gerar cenários e casos de teste</h4>
               <p>Transformo histórias e requisitos em cenários Gherkin com IA, e depois confiro a cobertura: casos negativos, limites e o que o modelo deixou de fora.</p>
               <ul class="ai-proof">
-                <li><a href="https://github.com/David-Nascimento/bdd-generationX" target="_blank" rel="noopener noreferrer">BDD GenerationX</a> gera <code>.feature</code> e steps a partir de histórias em texto, com ChatGPT, Gemini ou DeepSeek, ou em modo estático sem IA.</li>
-                <li><a href="https://github.com/David-Nascimento/QAXpert" target="_blank" rel="noopener noreferrer">QAXpert</a> lê o código Ruby e sugere cenários BDD pela API do Gemini.</li>
+                <li>O <a href="https://github.com/David-Nascimento/agentes-qa-hub" target="_blank" rel="noopener noreferrer">Agentes QA Hub</a> transforma os critérios de aceite da story em cenários BDD, e a Têmis revisa antes de gravar, com aprovação humana.</li>
+                <li>O <a href="https://github.com/David-Nascimento/qa-automation-kit" target="_blank" rel="noopener noreferrer">QA Automation Kit</a> faz o design de teste com técnicas formais e gera o Gherkin no padrão do projeto.</li>
               </ul>
             </article>
             <article class="ai-card">
@@ -587,6 +602,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=20261208b"></script>
+  <script src="js/script.js?v=20261209a"></script>
 </body>
 </html>
