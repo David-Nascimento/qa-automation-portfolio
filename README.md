@@ -1,6 +1,6 @@
 # QA Automation Portfolio
 
-Portfólio de **David Nascimento**, QA Engineer focado em automação de testes Web, Mobile e API.
+Portfólio de **David Nascimento**, Analista de Automação Sênior, focado em automação de testes Web, Mobile e API.
 
 **Ver online:** https://david-nascimento.github.io/qa-automation-portfolio/
 
